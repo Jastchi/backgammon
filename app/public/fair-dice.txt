@@ -1,0 +1,13 @@
+Provably fair dice
+
+- SHA-256 of an ASCII string, written as lowercase hex.
+- Before the first roll each phone picks a random 32-byte secret and hashes it 4096 times in a row (each time over the hex text of the last result). The final result is the phone's seal. The secret never leaves the phone.
+- A player may type the secret instead. It is then sha256 of: the typed text (UTF-8 in Unicode NFC form, no spaces at either end), one space, and the date and time the phone shows for it, like 2026-12-28 18:20:41.
+- The check code is the first 32 characters of sha256(seal_w followed by seal_b). The players compare it outside the app.
+- Roll number i (counted from 0 over the whole match) uses one number from each list: number i of a list hashes to number i-1, and number 0 hashes to the seal.
+- Each die has a label "game.roll.attempt.die". game counts from 1, roll is the position of the roll within its game from 0 (the opening roll), die is 0 or 1. attempt is 0, except that the opening roll is thrown again with attempt 1, 2, ... while both dice are equal.
+- A die: h = sha256("seal_w:seal_b:i:label:number_w:number_b"). Read h as bytes from the start and take the first byte below 252. The die is (byte modulo 6) + 1.
+
+What it does not show
+- It relies on the app on both phones being the published one. A changed app could give away a player's secret, or show something false.
+- The server keeps the clock, so a loss on time still depends on it.

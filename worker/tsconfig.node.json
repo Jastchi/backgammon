@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "esnext", "module": "esnext", "moduleResolution": "bundler", "lib": ["esnext", "dom"], "strict": true, "noEmit": true,
+    "allowImportingTsExtensions": true, "skipLibCheck": true, "types": ["node"], "typeRoots": ["../app/node_modules/@types"]
+  },
+  "include": ["*.mts", "test/*.mts", "../app/test/*.ts"]
+}

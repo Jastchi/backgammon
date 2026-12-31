@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc -p . && tsc -p tsconfig.node.json",
+    "test:api": "node --import ../app/test/resolve.mjs --test test/*.test.mts",
+    "seed": "node --import ../app/test/resolve.mjs dev-seed.mts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5",
+    "typescript": "^5",
+    "wrangler": "^4"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^14.2.1"
+  }
+}

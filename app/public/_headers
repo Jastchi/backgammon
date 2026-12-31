@@ -1,0 +1,4 @@
+# Cloudflare adds these to every page and file. No other site may show the app inside its own page and collect taps on it.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff

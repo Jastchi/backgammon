@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.expo/
+worker/wrangler.json
+media/
+.env
+.dev.vars

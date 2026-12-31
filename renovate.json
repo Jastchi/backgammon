@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>Jastchi/renovate-configs//base.json"],
+  "enabledManagers": ["npm", "github-actions", "terraform", "custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The linter in prek.toml.",
+      "managerFilePatterns": ["/^prek\\.toml$/"],
+      "matchStrings": ["repo = \"https://github\\.com/(?<depName>[^\"]+)\"\\s+rev = \"(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "github-tags"
+    }
+  ],
+  "npm": { "rangeStrategy": "pin" },
+  "lockFileMaintenance": { "enabled": true },
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Node majors are moved by hand, together with the Node of whoever deploys.",
+      "matchDatasources": ["node-version"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Packages whose versions belong to the Expo SDK. Only `npx expo install --fix` moves them, never Renovate.",
+      "matchFileNames": ["app/package.json"],
+      "matchPackageNames": [
+        "/^expo-/",
+        "/^@expo\\//",
+        "react",
+        "react-dom",
+        "@types/react",
+        "/^react-native/",
+        "/^@react-native/",
+        "/^@react-native-async-storage\\//",
+        "typescript"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "A sign that a new Expo is out; the update itself needs a hand.",
+      "matchFileNames": ["app/package.json"],
+      "matchPackageNames": ["expo"],
+      "groupName": "Expo SDK",
+      "prBodyNotes": [
+        "**Do not merge as it is.** This branch moves only `expo`. Check it out and bring the packages around it in line:",
+        "```bash\ncd app\nnpx expo install --fix\n```",
+        "For a new SDK, follow the [upgrade guide](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) too."
+      ]
+    }
+  ]
+}

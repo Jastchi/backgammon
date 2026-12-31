@@ -1,0 +1,12 @@
+{
+  "name": "backgammon",
+  "main": "dev.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "binding": "ASSETS", "directory": "../app/dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/j/*", "/add/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "backgammon", "database_id": "local", "migrations_dir": "migrations" }],
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "ratelimits": [{ "name": "VISITORS", "namespace_id": "1", "simple": { "limit": 20, "period": 60 } }],
+  "vars": { "ORIGIN": "http://localhost:8799" },
+  "triggers": { "crons": ["0 * * * *"] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }]
+}
